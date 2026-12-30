@@ -1,33 +1,27 @@
 import { signInWithPopup } from 'firebase/auth'
-import React from 'react'
-import { auth, googleProvider } from '../utils/firebase.js'
-import api from '../utils/axios.js'
+import React, { useEffect } from 'react'
+import { auth, googleProvider } from '../utils/firebase'
+import api from '../utils/axios'
+import Home from './pages/Home'
+import getCurrentUser from './features/getCurrentUser'
+import { useDispatch } from 'react-redux'
+import { setUserdata } from './redux/userSlice'
 
-const App = () => {
+function App() {
 
-  const handleLogin = async(token) =>{
-    try {
-      const {data} = await api.post("/auth/login",{token});
-      console.log(data);
-    } catch (error) {
-      console.log(error);
-    }
+const dispatch=useDispatch()
+useEffect(()=>{
+  const getUser=async ()=>{
+    const data=await getCurrentUser()
+    dispatch(setUserdata(data))
   }
-
-  const googleLogin = async () =>{
-    const data = await signInWithPopup(auth,googleProvider);
-    const token = await data.user.getIdToken();
-    // console.log(token);
-    await handleLogin(token);
-    // console.log(data);
-  }
+  getUser()
+},[])
 
   return (
-    <div>
-      <button className='w-5xl h-24 bg-amber-400' onClick={googleLogin}>
-        Login with google
-      </button>
-    </div>
+   <>
+   <Home/>
+   </>
   )
 }
 
