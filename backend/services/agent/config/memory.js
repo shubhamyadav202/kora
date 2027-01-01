@@ -1,5 +1,5 @@
 import redis from "../../../shared/redis/redis.js";
-import getMessages from "../utils/getMessages.js";
+import {getMessages} from "../utils/getMessages.js";
 
 export const getMemory = async (conversationId) => {
   const key = `messages-${conversationId}`;
