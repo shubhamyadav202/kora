@@ -1,6 +1,7 @@
 import dotenv from "dotenv";
 import { ChatGoogleGenerativeAI } from "@langchain/google-genai";
 import { ChatGroq } from "@langchain/groq";
+import { ChatOpenRouter } from "@langchain/openrouter";
 
 dotenv.config();
 
@@ -16,6 +17,13 @@ const gemini = new ChatGoogleGenerativeAI({
   maxRetries: 2,
 });
 
+const openrouter = new ChatOpenRouter({
+  model: "deepseek/deepseek-v4.1-flash",
+  temperature: 0,
+  maxRetries: 2,
+  maxTokens: 2500,
+});
+
 export const getModel = (agent) => {
   switch (agent) {
     case "chat":
@@ -25,7 +33,7 @@ export const getModel = (agent) => {
       return groq;
 
     case "coding":
-      return gemini;
+      return openrouter;
 
     default:
       return groq;
